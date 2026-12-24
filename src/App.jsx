@@ -42,7 +42,6 @@ function SectionHead({ number, eyebrow, title, note }) {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [resumeOpen, setResumeOpen] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [formError, setFormError] = useState('');
   const [active, setActive] = useState('');
@@ -72,13 +71,6 @@ function App() {
     setFormError('Your email app should open with the message ready to send.');
   };
 
-  useEffect(() => {
-    if (!resumeOpen) return;
-    const close = e => { if (e.key === 'Escape') setResumeOpen(false); };
-    window.addEventListener('keydown', close);
-    return () => window.removeEventListener('keydown', close);
-  }, [resumeOpen]);
-
   return <>
     <header className="topbar">
       <a className="brand" href="#home" aria-label="Mohamed Kabeer, home"><span className="brand-mark">MK<span>.</span></span><span className="brand-caption">AI + DATA SCIENCE</span></a>
@@ -96,7 +88,7 @@ function App() {
           <div className="hero-kicker reveal"><span className="status-dot" /> PORTFOLIO / INDIA / <span className="year">{new Date().getFullYear()}</span></div>
           <h1 className="hero-title reveal">Mohamed<br /><span className="title-outline">Kabeer</span><sup>MK—01</sup></h1>
           <div className="hero-bottom reveal"><div><p className="role">AI &amp; DATA SCIENCE STUDENT <span>↗</span></p><p className="tagline">Building intelligent solutions<br className="desktop-break" /> with AI and technology.</p></div>
-            <div className="hero-intro"><p>Curious about what happens when intelligence meets imagination. I explore AI, machine learning, data, and the web to turn ideas into useful things.</p><div className="hero-actions"><a className="button button-lime" href="#work">Explore my work <Arrow diagonal /></a><button className="text-button" onClick={() => setResumeOpen(true)}>Resume <Arrow diagonal /></button></div></div>
+            <div className="hero-intro"><p>Curious about what happens when intelligence meets imagination. I explore AI, machine learning, data, and the web to turn ideas into useful things.</p><div className="hero-actions"><a className="button button-lime" href="#work">Explore my work <Arrow diagonal /></a><a className="text-button" href="/resume.pdf" target="_blank" rel="noreferrer">Resume <Arrow diagonal /></a></div></div>
           </div>
         </div>
         <div className="hero-art" aria-label="Profile card for Mohamed Kabeer"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="orbit orbit-three"/><div className="hero-profile"><div className="profile-top"><span><i/> PROFILE / AI + DS</span><b>INDIA · 2026</b></div><div className="profile-center"><div className="profile-avatar"><span>MK</span><i>✳</i></div><div className="profile-copy"><strong>Mohamed Kabeer</strong><span>AI &amp; Data Science Student</span></div></div><div className="profile-bottom"><span>CURIOUS BY DEFAULT</span><span>BUILD / LEARN / REPEAT ↗</span></div></div><div className="profile-chip profile-chip-top"><span>✳</span><div><b>Artificial intelligence</b><small>Learning + building</small></div></div><div className="profile-chip profile-chip-bottom"><span>⌘</span><div><b>Full-stack development</b><small>From models to interfaces</small></div></div><div className="art-label art-label-top">IDEAS → SYSTEMS</div><div className="art-label art-label-bottom">THINK / BUILD / REPEAT</div><div className="orbit-spark">✳</div></div>
@@ -124,14 +116,13 @@ function App() {
 
       <section id="certifications" className="section cert-section"><SectionHead number="06" eyebrow="PROOF + PRACTICE" title={<>The work<br /><em>is documented.</em></>} note="9 CERTIFICATES + INTERNSHIP" /><div className="cert-grid">{certificates.map((cert, i) => <article className="cert-card reveal" key={cert.file || cert.title}><div className="coursera-cover"><span>{cert.file ? `COURSERA / ${String(i).padStart(2, '0')}` : 'INNOLIFT / INTERNSHIP'}</span><strong>{cert.file ? <>LEARNING<br /><em>IN MOTION</em></> : <>EXPERIENCE<br /><em>IN MOTION</em></>}</strong><span>{cert.kind}</span><i aria-hidden="true">↗</i></div><div className="cert-details"><span>{cert.issuer.toUpperCase()}</span><h3>{cert.title}</h3><p>{cert.date} · {cert.kind}</p>{cert.file && <div className="cert-actions"><a href={`/certificates/${cert.file}`} target="_blank" rel="noreferrer">View PDF <Arrow diagonal /></a><a href={`/certificates/${cert.file}`} download>Download <Arrow diagonal /></a></div>}{cert.verify && <a className="verify-link" href={cert.verify} target="_blank" rel="noreferrer">Verify on Coursera <Arrow diagonal /></a>}</div></article>)}</div><p className="cert-note">Coursera certificate PDFs are included and linked to verification pages where available. Internship details are listed; the certificate image is not published.</p></section>
 
-      <section className="resume-band reveal"><div><span className="eyebrow">GOOD THINGS, IN ONE PLACE</span><h2>Want the short<br />version?</h2></div><div><p>The resume download is waiting for your real PDF. Add it when ready, and this button can link straight to it.</p><button className="button button-dark" onClick={() => setResumeOpen(true)}>Resume PDF <Arrow diagonal /></button></div><span className="resume-orbit" aria-hidden="true">MK</span></section>
+      <section className="resume-band reveal"><div><span className="eyebrow">GOOD THINGS, IN ONE PLACE</span><h2>Want the short<br />version?</h2></div><div><p>Get the overview of my experience, skills, and projects.</p><a className="button button-dark" href="/resume.pdf" download="Kabeer-CV.pdf">Download my CV <Arrow diagonal /></a></div><span className="resume-orbit" aria-hidden="true">MK</span></section>
 
       <section id="contact" className="section contact-section"><SectionHead number="07" eyebrow="OPEN CHANNEL" title={<>Have a good<br /><em>one in mind?</em></>} note="LET’S MAKE SOMETHING USEFUL" /><div className="contact-layout"><div className="contact-side reveal"><p>For project conversations, questions, or just to say hello. Pick the channel that suits you.</p><a className="email-link" href={`mailto:${data.email}`}>{data.email} <Arrow diagonal /></a><div className="social-links"><Link href={data.github} target="_blank" rel="noreferrer"><span>GITHUB</span><Arrow diagonal /></Link><Link href={data.linkedin} target="_blank" rel="noreferrer"><span>LINKEDIN</span><Arrow diagonal /></Link></div><div className="availability"><span className="status-dot"/> OPEN TO A CONVERSATION</div></div><form className="contact-form reveal" onSubmit={sendMessage} noValidate><div className="form-row"><label>Your name<input value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} autoComplete="name" placeholder="How should I call you?" /></label><label>Your email<input type="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} autoComplete="email" placeholder="you@example.com" /></label></div><label>Subject<input value={form.subject} onChange={e => setForm({ ...form, subject: e.target.value })} placeholder="What’s this about?" /></label><label>Your message<textarea value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} rows="4" placeholder="Tell me a little about it…" /></label><div className="form-submit"><button className="button button-lime" type="submit">Open email <Arrow diagonal /></button><span>{formError || 'Opens your email app with the message ready.'}</span></div></form></div></section>
     </main>
 
     <footer className="footer"><a className="footer-brand" href="#home">Mohamed Kabeer<span>®</span></a><span>AI &amp; DATA SCIENCE STUDENT</span><div><Link href={data.github} target="_blank" rel="noreferrer">GITHUB ↗</Link><Link href={data.linkedin} target="_blank" rel="noreferrer">LINKEDIN ↗</Link><a href={`mailto:${data.email}`}>EMAIL ↗</a></div><span>© {new Date().getFullYear()} · MADE WITH INTENTION</span></footer>
 
-    {resumeOpen && <div className="modal-backdrop" role="presentation" onMouseDown={e => { if (e.target === e.currentTarget) setResumeOpen(false); }}><section className="asset-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button className="modal-close" onClick={() => setResumeOpen(false)} aria-label="Close">×</button><span className="eyebrow">ASSET NEEDED</span><h2 id="modal-title">Let’s add the real PDF.</h2><p>No resume or certificate PDFs were supplied in the project files. Put your resume at <code>public/resume.pdf</code>, or originals in <code>public/certificates/</code>. Then the buttons can open and download them directly.</p><button className="button button-lime" onClick={() => setResumeOpen(false)}>Got it <Arrow /></button></section></div>}
   </>;
 }
 
